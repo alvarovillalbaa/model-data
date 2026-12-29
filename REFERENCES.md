@@ -6,3 +6,4 @@
 - [Blueprint](docs/specs/blueprint.md)
 - [Original inputs and provenance](SOURCES.md)
 - [Evidence limits](GAPS.md)
+- [Data card template](reports/data_card.md)
