@@ -41,8 +41,10 @@ Use independently, or register a pinned version in
 and optional tokenizer artifact references; no sibling checkout is required.
 
 [Specification](docs/specs/README.md) ·
-[Extraction provenance](docs/sources/lab-provenance.json) ·
-[Tokenizer boundary migration](docs/sources/tokenizer-boundary-map.json)
+[Extraction provenance](docs/provenance/lab-provenance.json) ·
+[Tokenizer boundary migration](docs/provenance/tokenizer-boundary-map.json)
 
 MIT applies to the authored code and documentation. External datasets, tokenizer
 artifacts, models, and dependencies retain their own terms.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)

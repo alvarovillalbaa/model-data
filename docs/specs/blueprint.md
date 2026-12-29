@@ -8,7 +8,7 @@ Current scope is owned by [the component specification](README.md). Tokenize
 and pack steps consume a selected tokenizer artifact; tokenizer training and
 comparison belong to [model-tokenizers](https://github.com/alvarovillalbaa/model-tokenizers).
 The exact previous combined document is preserved in
-[the source archive](../sources/pre-tokenizer-split/blueprint.md).
+[the source archive](../provenance/pre-tokenizer-split/blueprint.md).
 
 # 7. Phase 3 — data pipeline
 
