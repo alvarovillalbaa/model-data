@@ -42,7 +42,9 @@ mandatory Lab dependencies are unnecessary.
 
 [Target interfaces](docs/specs/README.md) ·
 [Artifact requirements](docs/specs/artifacts.md) ·
-[Extraction provenance](docs/sources/lab-provenance.json)
+[Extraction provenance](docs/provenance/lab-provenance.json)
 
 MIT applies to the authored code and documentation. Corpora, imported tokenizer
 artifacts, backend libraries, and models retain their own terms.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
