@@ -11,7 +11,7 @@ normalization, filtering, exact/fuzzy deduplication, frozen train/validation/tes
 splits, mixing, manifests, deterministic sharding, packing, and data cards.
 
 Tokenizer training and research are owned by
-[model-tokenizers](https://github.com/alvarovillalbaa/model-tokenizers). Teacher/task/verifier/preference record
+[model-tokenizers](../../packages/model-tokenizers/README.md). Teacher/task/verifier/preference record
 semantics are owned by [model-distillation](https://github.com/alvarovillalbaa/model-distillation). The
 [data schema scope](../../data/schemas/README.md) records these boundaries.
 

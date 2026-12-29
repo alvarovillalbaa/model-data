@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "imports": [
+    {
+      "source": "alvarovillalbaa/model-tokenizers",
+      "subdirectory": "packages/model-tokenizers",
+      "main": {
+        "commit": "7c2de71f03405f63c76e39509038edfebe5b3e28",
+        "tree": "f775cb6c3a3ce72bec94ba8951e6d18033b21f4e",
+        "files": 11
+      },
+      "review": {
+        "commit": "0d06e5fd711137e87a69d0290875d15ba35dd257",
+        "tree": "960b615c52a7db89f60fd7ce13aa42015963728e",
+        "files": 15
+      },
+      "open_pr": "https://github.com/alvarovillalbaa/model-tokenizers/pull/1"
+    }
+  ]
+}
