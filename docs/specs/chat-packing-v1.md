@@ -113,7 +113,7 @@ scored context and label stays the same. A consumer comparing training
 and held-out examples can use the prefix and aligned targets through
 that query. Preserve the example's local position order when moving it
 between blocks or padding layouts.
-[SFT split contract](../../../model-posttraining/docs/specs/sft-v1.md#targets-and-bounds)
+[SFT split contract](https://github.com/alvarovillalbaa/model-posttraining/blob/main/docs/specs/sft-v1.md#targets-and-bounds)
 
 ## Independent audit and serialization
 
@@ -168,8 +168,8 @@ publication. The native packer/auditor retains its full declared bounded domain.
 Source tests establish this bounded template/mask contract. A subsequent,
 separately approved offline job verified the exact local wheel in a fresh
 isolated environment with 22 installed tests and actual CLI checks; the
-[canonical installed report](../../../lab/docs/results/2026/11-16/packing-installed-acceptance.md)
-and [receipt](../../../lab/docs/results/2026/11-16/packing-installed-acceptance-v1.json)
+canonical installed report (local Lab record `docs/results/2026/11-16/packing-installed-acceptance.md`)
+and receipt (local Lab record `docs/results/2026/11-16/packing-installed-acceptance-v1.json`)
 own that evidence. It does not establish publication, composition pin changes,
 external trainer integration, compatibility with arbitrary framework label
 conventions, real tokenizer encoding, training quality, optimal packing, corpus

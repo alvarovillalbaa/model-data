@@ -53,12 +53,12 @@ link; existing files/symlinks are preserved and temporary files are cleaned on
 failure. Standard-output mode emits only the completed serialized report.
 
 Six pure unit, four defensive and four CLI integration tests pass on authored
-T2 inputs. The [Lab A11 protocol](../../../lab/experiments/contamination/PROTOCOL-v1.md)
+T2 inputs. The Lab A11 protocol (local Lab record `experiments/contamination/PROTOCOL-v1.md`)
 defines detection ground truth and the separate model-performance experiment.
-The separate [package phase](../../../lab/docs/results/2026/11-17/contamination-installed-packages-v1.json)
+The separate package phase (local Lab record `docs/results/2026/11-17/contamination-installed-packages-v1.json`)
 passed all 36 installed model-data tests and independent module CLI checks.
 The complete A11 source matrix/repeat and installed matrix comparison also passed,
-including a [pair-attribution audit](../../../lab/docs/results/2026/11-17/contamination-study.md)
+including a pair-attribution audit (local Lab record `docs/results/2026/11-17/contamination-study.md`)
 that distinguishes row flags from correct source-pair matches. General semantic
 detection, natural-corpus performance and scalability
 outside the explicit bounds remain unverified.

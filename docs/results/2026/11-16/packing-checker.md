@@ -47,8 +47,8 @@ The initial 20-test source suite and 72-case Lab numerical result remain
 historical v1 evidence. A read-only resource audit found a native-legal batch
 whose 73,177-byte input produced a 17,139,461-byte report and required a
 17,212,496-byte audit request, exceeding the 16 MiB input limit. The actual
-[finding](../../../../../lab/docs/results/2026/11-16/packing-contract-resource-finding-v1.json)
-and [pre-correction source archive](../../../sources/packing-contract-source-v1.json)
+finding (local Lab record `docs/results/2026/11-16/packing-contract-resource-finding-v1.json`)
+and [pre-correction source archive](../../../provenance/packing-contract-source-v1.json)
 are preserved. The numerical comparison was valid for its recorded smaller
 cases; it did not prove general CLI roundtrip resource behavior.
 
@@ -61,8 +61,8 @@ packing bounds are unchanged; the CLI is explicitly a transport-bounded subset.
 
 ## Cross-owner evidence and limits
 
-Lab owns the [packed/unpacked numerical comparison](../../../../../lab/docs/results/2026/11-16/packing-contract.md)
-and [v2 receipt](../../../../../lab/docs/results/2026/11-16/packing-contract-v2.json),
+Lab owns the packed/unpacked numerical comparison (local Lab record `docs/results/2026/11-16/packing-contract.md`)
+and v2 receipt (local Lab record `docs/results/2026/11-16/packing-contract-v2.json`),
 including exact source export identities, study inputs and computational fault
 controls. This component owns only reusable layout/mask semantics; it imports
 neither Lab nor a sibling checkout.
@@ -77,8 +77,8 @@ fresh isolated environment for this exact uncommitted candidate. All 22
 installed tests and actual CLI checks passed, with no network, downloads or
 dependency changes. Observed peak temporary storage was 286720 bytes (280 KiB),
 not an OS-enforced quota. The canonical
-[installed report](../../../../../lab/docs/results/2026/11-16/packing-installed-acceptance.md)
-and [receipt](../../../../../lab/docs/results/2026/11-16/packing-installed-acceptance-v1.json)
+installed report (local Lab record `docs/results/2026/11-16/packing-installed-acceptance.md`)
+and receipt (local Lab record `docs/results/2026/11-16/packing-installed-acceptance-v1.json`)
 own that separate proof and exception lifecycle. Publication, composition pin
 changes and external trainer integration remain outside this result.
 

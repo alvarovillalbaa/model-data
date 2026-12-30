@@ -170,7 +170,7 @@ only for the shards declared in the pinned manifest. A caller with a file
 directory can enforce an exact inventory and use bounded file reads in its
 callback. The source manifest, vocabulary, shard and record limits stay in
 effect. The reader holds no corpus of decoded shards after opening.
-[Eager and indexed training comparison](../../../lab/docs/results/2026/11-20/indexed-token-training.md)
+Eager and indexed training comparison (local Lab record `docs/results/2026/11-20/indexed-token-training.md`)
 
 `reader.read_many(positions)` takes a list or tuple of up to 128 zero-based
 positions and returns a tuple of records. It validates all positions before I/O,
@@ -178,7 +178,7 @@ groups requests by shard, and verifies the bytes of each selected shard once.
 Results follow the input order and include repeated positions. An empty request
 returns an empty tuple. Each call revalidates its shards, and a failed read or
 digest check raises before returning any rows from the batch.
-[Batch readback and training measurements](../../../lab/docs/results/2026/11-20/indexed-token-batch.md)
+Batch readback and training measurements (local Lab record `docs/results/2026/11-20/indexed-token-batch.md`)
 
 To derive a consumer identity during the initial scan, supply
 `visit_record(position, record)` to `open_indexed_shards`. The callback receives
@@ -186,14 +186,14 @@ each record after its shard's content and descriptor checks, in logical order.
 Later payload errors can still prevent the index from opening. Treat visits
 as provisional and keep their effects private until open returns. If the
 callback raises, the error aborts the open.
-[Single-pass startup and restore](../../../lab/docs/results/2026/11-20/indexed-token-scan.md)
+Single-pass startup and restore (local Lab record `docs/results/2026/11-20/indexed-token-scan.md`)
 
 When using the visitor with Model Pretraining, open the index inside the
 trainer's scan callback. The trainer can then check a caller-supplied
 manifest identity before the first shard read. A compatible restore
 still scans and verifies the full layout.
-[Trainer restore ordering](../../../model-pretraining/docs/references/replay.md#check-compatibility-before-opening-the-dataset)
+[Trainer restore ordering](https://github.com/alvarovillalbaa/model-pretraining/blob/main/docs/references/replay.md#check-compatibility-before-opening-the-dataset)
 
 Lab's single-pass entry point uses the visitor to build the trainer's
 ordered row hashes. It supplies the pinned encoder when opening, then uses
-the verified shard hashes for later batch reads. [Runnable comparison](../../../lab/experiments/indexed_token_training/README.md#verify-the-dataset-in-one-pass)
+the verified shard hashes for later batch reads. Runnable comparison (local Lab record `experiments/indexed_token_training/README.md`)

@@ -10,7 +10,7 @@ implements bounded exact/normalized/Jaccard analysis as a separate source
 candidate. It does not deduplicate records, create splits or certify semantic
 contamination. Its independent installed package checks and the controlled
 main learning/replay/installed equivalence study passed. The
-[A11 result](../../../lab/docs/results/2026/11-17/contamination-study.md) retains
+A11 result (local Lab record `docs/results/2026/11-17/contamination-study.md`) retains
 known false positives, missed true pairs, model-performance effects and limits.
 
 ## The question a dataset pipeline answers
@@ -85,7 +85,7 @@ a large component when many records share a template, which reduces the
 number of usable independent groups. Word order and repeated tokens
 are discarded by the score. Semantic equivalence needs stronger
 evidence, including paraphrases that share little vocabulary.
-[Lab's audit and tokenizer handoff](../../../lab/docs/results/2026/11-19/lexical-group-splits.md)
+Lab's audit and tokenizer handoff (local Lab record `docs/results/2026/11-19/lexical-group-splits.md`)
 
 ### Recalculate lexical links from retained representatives
 
@@ -102,7 +102,7 @@ links them, so the split must keep them together. Changing the cutoff and
 recomputing the manifest digest leaves an old empty edge list inconsistent
 with the rule. Shard preflight recalculates the edge before calling the shard
 encoder or opening any payloads.
-[Lab threshold regression](../../../lab/docs/results/2026/11-20/token-shard-lexical-replay.md)
+Lab threshold regression (local Lab record `docs/results/2026/11-20/token-shard-lexical-replay.md`)
 
 ### Check split independence before encoding
 
@@ -120,7 +120,7 @@ one split. Along A–B–C, A and B must agree and B and C must agree, so A
 and C must agree too. The shard preflight checks the source relationships
 declared in lineage and recomputes the lexical edges for those records.
 Audit the source catalogue separately for missing rows or source links.
-[Worked Lab example](../../../lab/docs/results/2026/11-20/token-shard-split-disjointness.md) · [Source manifest checks](../specs/token-shards-v1.md#source-manifest-checks)
+Worked Lab example (local Lab record `docs/results/2026/11-20/token-shard-split-disjointness.md`) · [Source manifest checks](../specs/token-shards-v1.md#source-manifest-checks)
 
 Under `normalized_exact`, `Reading room` and `  READING   ROOM ` both
 become `reading room`. Their raw UTF-8 digests differ, and a lossless byte
@@ -131,7 +131,7 @@ retained row tests whether the manifest describes the data under that policy.
 A tokenizer fit verified against the ordered training rows establishes which
 texts formed the vocabulary and merges. Held-out equivalence depends on
 the texts in the other splits as well.
-[Python case folding](https://docs.python.org/3/library/stdtypes.html#str.casefold) · [Worked tokenizer handoff](../../../lab/docs/results/2026/11-20/token-shard-comparison-policy.md)
+[Python case folding](https://docs.python.org/3/library/stdtypes.html#str.casefold) · Worked tokenizer handoff (local Lab record `docs/results/2026/11-20/token-shard-comparison-policy.md`)
 
 ### Check duplicate claims for discarded rows
 
@@ -149,7 +149,7 @@ digests, their declarations disagree. A valid fit on the retained training
 rows does not test that relationship in the held-out data. Verifying the
 claimed normalized text for a discarded row with a distinct raw digest
 requires the original catalogue.
-[Lab shard and training regression](../../../lab/docs/results/2026/11-20/token-shard-alias-lineage.md)
+Lab shard and training regression (local Lab record `docs/results/2026/11-20/token-shard-alias-lineage.md`)
 
 ### Replay the seeded group allocation from lineage
 
@@ -170,7 +170,7 @@ checks that each duplicate class retains its smallest record ID, including
 when a dropped alias still provides the link to a different source record.
 Auditing discarded text and declarations of origin requires the original
 catalogue.
-[Lab split-swap regression](../../../lab/docs/results/2026/11-20/token-shard-seeded-allocation.md)
+Lab split-swap regression (local Lab record `docs/results/2026/11-20/token-shard-seeded-allocation.md`)
 
 ### Bind the split to the original catalogue
 
@@ -226,7 +226,7 @@ from two tokenizers before any encoding takes place. A newly computed
 manifest hash can cover contradictory fields just as easily as coherent
 fields. The caller loads the full artifact and supplies its actual encoder,
 and re-encoding checks the selected tokenizer's mapping against saved rows.
-[Worked shard and training example](../../../lab/docs/results/2026/11-25/token-shard-tokenizer-identity.md)
+Worked shard and training example (local Lab record `docs/results/2026/11-25/token-shard-tokenizer-identity.md`)
 
 ## Shard boundaries and training order
 
@@ -244,7 +244,7 @@ documents and token IDs. A deterministic trainer can therefore get the same
 updates from both layouts. A resume policy may still require the exact
 physical manifest to keep the original byte-level lineage. The Lab example
 binds both the optimizer's ordered dataset identity and the shard manifest
-into the checkpoint. [Lab replay](../../../lab/docs/results/2026/11-20/token-shards.md)
+into the checkpoint. Lab replay (local Lab record `docs/results/2026/11-20/token-shards.md`)
 
 Starting a causal document with a BOS input gives a target for the first
 ordinary token. If the document is `[a, b, c]`, the experiment uses
@@ -259,7 +259,7 @@ A single string can have more than one valid token sequence. A byte-pair
 tokenizer trained on `aaa` can assign ID 263 to `aa` and 97 to `a`.
 It chooses `[263, 97]` by merging from the left. The sequence `[97, 263]`
 also decodes to `aaa` and has exactly two tokens.
-[Tokenizer derivation](../../../model-tokenizers/docs/references/theory.md#decoding-can-hide-an-alternate-token-sequence)
+[Tokenizer derivation](../../packages/model-tokenizers/docs/references/theory.md#decoding-can-hide-an-alternate-token-sequence)
 
 With next-token prediction, the canonical sequence asks the model to
 predict 263 after BOS and 97 after token 263. The alternate asks it to
@@ -271,7 +271,7 @@ The shard digest pins the serialized sequence. With a caller-supplied
 encoder, the reader also computes the expected sequence from the original
 document and checks exact equality. An indexed reader can do this during
 its initial scan and check that same shard digest on later lookups.
-[Readback API](../specs/token-shards-v1.md#verify-the-exact-encoding) · [Matched CPU training example](../../../lab/docs/results/2026/11-20/token-shard-encoding-verification.md)
+[Readback API](../specs/token-shards-v1.md#verify-the-exact-encoding) · Matched CPU training example (local Lab record `docs/results/2026/11-20/token-shard-encoding-verification.md`)
 
 ## Logical positions and physical shard offsets
 
@@ -316,14 +316,14 @@ same shard. For example, suppose two requested rows share a 4 KiB shard and
 another row belongs to a separate 1 KiB shard. Fetching them separately
 returns 9 KiB of payload. This can happen from an operating-system cache, so
 payload volume describes the work presented to the parser. Physical disk
-traffic requires a separate measurement. [Matched shard-width measurements](../../../lab/docs/results/2026/11-20/indexed-token-cost.md)
+traffic requires a separate measurement. Matched shard-width measurements (local Lab record `docs/results/2026/11-20/indexed-token-cost.md`)
 
 Batch readback sums bytes over distinct shards in each batch. In the example,
 reading and validating each selected shard once returns `4 + 1 = 5 KiB`.
 The reader assembles the rows in the original requested order after fetching
 them by shard. This preserves the order seen by the objective and the per-row
 identity checks. The savings depend on how often rows share a shard within a
-batch. The next batch can read either shard again. [Worked measurements](../../../lab/docs/results/2026/11-20/indexed-token-batch.md)
+batch. The next batch can read either shard again. Worked measurements (local Lab record `docs/results/2026/11-20/indexed-token-batch.md`)
 
 ### Share a sequential verification scan
 
@@ -334,7 +334,7 @@ and then rereading every row returns `(1 + nᵢ) × bᵢ` bytes for that shard.
 The shared scan returns `bᵢ` bytes and still supplies all `nᵢ` rows. For two
 shards with three records and 2 KiB each, startup falls from 16 KiB to 4 KiB.
 The shard digests, manifest checks and logical row checks still apply.
-[Consumer visitor contract](../specs/token-shards-v1.md#indexed-readback) · [Matched startup measurements](../../../lab/docs/results/2026/11-20/indexed-token-scan.md)
+[Consumer visitor contract](../specs/token-shards-v1.md#indexed-readback) · Matched startup measurements (local Lab record `docs/results/2026/11-20/indexed-token-scan.md`)
 
 ## Acceptance for the first local implementation
 

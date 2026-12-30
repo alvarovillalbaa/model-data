@@ -5,8 +5,8 @@ Last updated: 2026-12-26
 This retains the original data-pipeline checklist from
 [Lab](https://github.com/alvarovillalbaa/lab/blob/ba67e510bab2703b1042993744ce099490221c1f/docs/IMPLEMENTATION_BACKLOG.md). The tokenization item refers
 to encoding with a selected, pinned tokenizer artifact; training and tokenizer
-research are maintained by [model-tokenizers](https://github.com/alvarovillalbaa/model-tokenizers).
-The [previous combined backlog](../sources/pre-tokenizer-split/backlog.md)
+research are maintained by [model-tokenizers](../../packages/model-tokenizers/README.md).
+The [previous combined backlog](../provenance/pre-tokenizer-split/backlog.md)
 is historical evidence.
 
 ## Data Pipeline

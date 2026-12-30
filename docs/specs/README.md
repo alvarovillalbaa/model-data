@@ -7,8 +7,8 @@ Local source supports [JSON Lines ingestion](ingestion-v1.md),
 [chat packing and audits](chat-packing-v1.md). Package metadata declares empty
 runtime dependencies. The earlier packing candidate passed offline wheel/fresh-install
 acceptance under a new task-scoped 64 MiB exception; see
-[Lab's installed report](../../../lab/docs/results/2026/11-16/packing-installed-acceptance.md)
-and [receipt](../../../lab/docs/results/2026/11-16/packing-installed-acceptance-v1.json).
+Lab's installed report (local Lab record `docs/results/2026/11-16/packing-installed-acceptance.md`)
+and receipt (local Lab record `docs/results/2026/11-16/packing-installed-acceptance-v1.json`).
 
 The newer [lexical-overlap/v1 candidate](lexical-overlap-v1.md) adds a bounded,
 tokenizer-free API and separate module CLI. Fourteen source tests pass for
@@ -16,7 +16,7 @@ identity, hand similarity scores, defensive bounds and actual publication.
 Its separate package phase passed all 36 installed model-data tests and actual
 independent CLI checks. The separate complete A11 learning matrix, source repeat,
 installed/source comparison and live readback also passed; the
-[A11 result](../../../lab/docs/results/2026/11-17/contamination-study.md) records
+A11 result (local Lab record `docs/results/2026/11-17/contamination-study.md`) records
 that exact scope. Historical packing receipts retain their earlier boundary.
 
 ## Responsibility
@@ -26,7 +26,7 @@ normalization, filtering, exact/fuzzy deduplication, frozen train/validation/tes
 splits, mixing, manifests, deterministic sharding, packing, and data cards.
 
 Tokenizer training and research are owned by
-[model-tokenizers](https://github.com/alvarovillalbaa/model-tokenizers). Teacher/task/verifier/preference record
+[model-tokenizers](../../packages/model-tokenizers/README.md). Teacher/task/verifier/preference record
 semantics are owned by [model-distillation](https://github.com/alvarovillalbaa/model-distillation). The
 [data schema scope](../../data/schemas/README.md) records these boundaries.
 
@@ -64,7 +64,7 @@ and comparison requirements now have their own owner. Historical provider/data
 statements there are not newly verified facts.
 
 [Dataset backlog](backlog.md) ·
-[Preserved pre-split source](../sources/pre-tokenizer-split/README.md)
+[Preserved pre-split source](../provenance/pre-tokenizer-split/README.md)
 
 ## Acceptance
 
@@ -76,8 +76,8 @@ fitted, invoked or inferred. An independent auditor reconstructs expected
 rendering/packing without calling the packer.
 
 [Component source checks](../results/2026/11-16/packing-checker.md),
-[Lab's standalone numerical report](../../../lab/docs/results/2026/11-16/packing-contract.md)
-and [v2 receipt](../../../lab/docs/results/2026/11-16/packing-contract-v2.json)
+Lab's standalone numerical report (local Lab record `docs/results/2026/11-16/packing-contract.md`)
+and v2 receipt (local Lab record `docs/results/2026/11-16/packing-contract-v2.json`)
 define the source and numerical boundaries. Separate installed acceptance
 verified one offline wheel, one fresh environment, 22 installed tests and actual
 CLI checks, without dependency changes or network. No publication, composition

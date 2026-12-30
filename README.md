@@ -1,6 +1,10 @@
 # model-data
 
-Last updated: 2026-12-26
+<!-- project-family:start -->
+> **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Data preparation
+<!-- project-family:end -->
+
+Last updated: 2026-12-30
 
 Prepare reproducible datasets and shards for independent model consumers.
 
@@ -22,8 +26,8 @@ runtime dependencies. The
 packing-only candidate passed one offline wheel build, one fresh isolated
 installation, 22 installed tests and actual CLI checks under a separately
 approved 64 MiB task exception. The canonical
-[installed report](../lab/docs/results/2026/11-16/packing-installed-acceptance.md)
-and [receipt](../lab/docs/results/2026/11-16/packing-installed-acceptance-v1.json)
+installed report (local Lab record `docs/results/2026/11-16/packing-installed-acceptance.md`)
+and receipt (local Lab record `docs/results/2026/11-16/packing-installed-acceptance-v1.json`)
 record that local proof. It does not establish publication, composition pin
 changes or an external trainer integration.
 
@@ -32,13 +36,13 @@ compares exact bytes, casefold/whitespace-normalized text and token-set Jaccard
 signals with explicit rational thresholds and input/policy identities.
 Fourteen focused source tests pass. Run `python -m model_data.overlap --help`;
 no tokenizer/model is needed. The old packing installation receipt does not
-cover this new module. Its new [package phase](../lab/docs/results/2026/11-17/contamination-installed-packages-v1.json)
+cover this new module. Its new package phase (local Lab record `docs/results/2026/11-17/contamination-installed-packages-v1.json`)
 passed three wheels, two isolated environments and all 36 installed model-data
 tests, including a data-only consumer. The complete A11 matrix, exact source
 repeat, installed/source comparison and actual artifact readback also passed;
 all owned temporary roots are removed. Read
-[the bounded result](../lab/docs/results/2026/11-17/contamination-study.md) and
-[frozen protocol](../lab/experiments/contamination/PROTOCOL-v1.md) for observed
+the bounded result (local Lab record `docs/results/2026/11-17/contamination-study.md`) and
+frozen protocol (local Lab record `experiments/contamination/PROTOCOL-v1.md`) for observed
 false positives, missed paraphrase pairs and measured benchmark effects.
 
 The [group-split interface](docs/specs/group-splits-v1.md) builds a bounded
@@ -55,6 +59,14 @@ and verifies every document before exposing records to a trainer.
 Its indexed reader can retrieve one record from its source shard after a
 complete verification pass. [Indexed readback](docs/specs/token-shards-v1.md#indexed-readback)
 
+## Data and tokenizer delivery
+
+[model-tokenizers](packages/model-tokenizers/README.md) lives in this checkout as an optional component. The tokenizer owner fits and exports a frozen vocabulary. Data preparation can consume that artifact or another one, and can prepare text without one. Keep the two entry points and tests independent. Each includes a bounded local implementation.
+
+[2027 implementation plan](docs/roadmap/2027.md) · [Import revisions and original pull requests](docs/roadmap/imports.json)
+
+The import records preserve the main tree and the later documentation review tree. The latter is the proposed package snapshot. Compare its Git tree ID with `git rev-parse HEAD:packages/NAME` at the migration revision. History and old revision links remain in the original repository. Review any later changes there before retiring its write path.
+
 ## Independent use
 
 Read [dataset identity, leakage, and acceptance](docs/references/theory.md) for
@@ -69,7 +81,7 @@ PYTHONPATH=src python3 -B -m unittest discover -s tests/unit -v
 PYTHONPATH=src python3 -B -m unittest discover -s tests/adversarial -v
 ```
 
-The [minimum-version acceptance](../lab/docs/results/2026/11-21/minimum-python-owner-suites.md)
+The minimum-version acceptance (local Lab record `docs/results/2026/11-21/minimum-python-owner-suites.md`)
 exercises the complete suite on Python 3.10, including the split CLI's raw
 digest and exclusive-output checks.
 
@@ -116,9 +128,9 @@ by the CLI resource gate without creating an output file.
 [The packing contract](docs/specs/chat-packing-v1.md) defines templates, mask
 semantics, truncation, bounds and serialization.
 [Source checks](docs/results/2026/11-16/packing-checker.md) record 22 component
-tests. Lab owns the separate [packed/unpacked numerical study](../lab/docs/results/2026/11-16/packing-contract.md)
-and [v2 receipt](../lab/docs/results/2026/11-16/packing-contract-v2.json).
-The [preserved v1 source archive](docs/sources/packing-contract-source-v1.json)
+tests. Lab owns the separate packed/unpacked numerical study (local Lab record `docs/results/2026/11-16/packing-contract.md`)
+and v2 receipt (local Lab record `docs/results/2026/11-16/packing-contract-v2.json`).
+The [preserved v1 source archive](docs/provenance/packing-contract-source-v1.json)
 and recorded CLI resource finding retain the pre-correction evidence.
 Source-export execution alone was not an installation result. The subsequent
 separately approved offline job supplies the installed proof linked above; the
@@ -131,7 +143,7 @@ mixing, document/shard manifests, packing, dataset lineage, and data cards.
 
 Tokenizer training, vocabulary/special-token policy, artifact inspection,
 compression experiments, and tokenizer comparisons belong to
-[model-tokenizers](https://github.com/alvarovillalbaa/model-tokenizers). Model-data may encode and pack data using an
+[model-tokenizers](packages/model-tokenizers/README.md). Model-data may encode and pack data using an
 explicitly selected, hash-pinned tokenizer artifact; it does not train or
 silently replace that tokenizer.
 
@@ -143,12 +155,14 @@ without becoming their semantic owner.
 ## Compose
 
 Use independently, or register a pinned version in
-[Lab](https://github.com/alvarovillalbaa/lab). The boundary is explicit dataset
+[Lab](https://github.com/alvarovillalbaa/ai-lab). The boundary is explicit dataset
 and optional tokenizer artifact references; no sibling checkout is required.
 
 [Specification](docs/specs/README.md) ·
-[Extraction provenance](docs/sources/lab-provenance.json) ·
-[Tokenizer boundary migration](docs/sources/tokenizer-boundary-map.json)
+[Extraction provenance](docs/provenance/lab-provenance.json) ·
+[Tokenizer boundary migration](docs/provenance/tokenizer-boundary-map.json)
 
 MIT applies to the authored code and documentation. External datasets, tokenizer
 artifacts, models, and dependencies retain their own terms.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
