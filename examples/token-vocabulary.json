@@ -1,0 +1,1 @@
+{"schema":"token-vocabulary/v1","vocab_size":32,"special_ids":{"system":1,"user":2,"assistant":3,"end":4,"pad":0,"start":5,"bos":6}}

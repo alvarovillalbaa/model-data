@@ -1,0 +1,9 @@
+{
+  "schema": "chat-packing-input/v1",
+  "vocabulary": {"vocab_size":32,"system_id":1,"user_id":2,"assistant_id":3,"end_id":4,"pad_id":0,"start_id":5,"bos_id":6},
+  "policy": {"block_size":16,"max_example_tokens":16,"template":"role","include_bos":true,"supervision":"assistant_content","supervise_message_end":true,"padding_side":"right"},
+  "examples": [
+    {"example_id":"chat-a","messages":[{"role":"user","tokens":[10,11]},{"role":"assistant","tokens":[12]}]},
+    {"example_id":"chat-b","messages":[{"role":"assistant","tokens":[13,14]}]}
+  ]
+}

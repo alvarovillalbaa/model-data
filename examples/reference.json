@@ -1,0 +1,151 @@
+{
+  "schema": "model-data.reference-input/v1",
+  "revision": "fixture-v1",
+  "tokenizer": {
+    "revision": "utf16-escaped/v1@sha256:dc9fbd3ab49ca83dd28d3d1ae1adf57239c58c61d840e64a77e4f989c3338bb6",
+    "sha256": "dc9fbd3ab49ca83dd28d3d1ae1adf57239c58c61d840e64a77e4f989c3338bb6",
+    "vocabulary_sha256": "6305d39786bb01e5f4ce3e72249f229567774ce5e1749b3b3b7b1fa7e4120120",
+    "license": "MIT"
+  },
+  "sequence_length": 512,
+  "family_counts": {
+    "train": 3,
+    "validation": 1,
+    "calibration": 1,
+    "test": 1
+  },
+  "seed": 42,
+  "lexical_link": {
+    "method": "token_jaccard",
+    "numerator": 4,
+    "denominator": 5
+  },
+  "records": [
+    {
+      "record_id": "demo-0",
+      "group_id": "family-0",
+      "source_uri": "urn:reference:invented:es",
+      "source_revision": "v1",
+      "license": "MIT",
+      "text": "El reloj del taller se adelanta tres minutos al día. Para comprobar la deriva se compara a la misma hora con una señal de referencia.",
+      "text_sha256": "1532f942d5e5c84588a939ab3eb443ef6e5772045e0c5b38fb39141a0f0a8902",
+      "language": "es",
+      "domain": "time",
+      "permission": {
+        "status": "permission_confirmed",
+        "basis": "Authored synthetic fixture distributed with this component",
+        "allowed_uses": [
+          "train",
+          "validation",
+          "calibration",
+          "test"
+        ]
+      }
+    },
+    {
+      "record_id": "demo-1",
+      "group_id": "family-1",
+      "source_uri": "urn:reference:invented:en",
+      "source_revision": "v1",
+      "license": "MIT",
+      "text": "The slope is the rise divided by the run. With a rise of fourteen metres and a horizontal distance of seven metres, the slope is two.",
+      "text_sha256": "3281631c886ac4eff94ff3558a9962d814026bd0e0d5f6d5f5843de81b85dc82",
+      "language": "en",
+      "domain": "geometry",
+      "permission": {
+        "status": "permission_confirmed",
+        "basis": "Authored synthetic fixture distributed with this component",
+        "allowed_uses": [
+          "train",
+          "validation",
+          "calibration",
+          "test"
+        ]
+      }
+    },
+    {
+      "record_id": "demo-2",
+      "group_id": "family-2",
+      "source_uri": "urn:reference:invented:es",
+      "source_revision": "v1",
+      "license": "MIT",
+      "text": "Un carril para bicicletas permite circular en ambos sentidos. La señal de ceda el paso se encuentra antes del cruce con el sendero.",
+      "text_sha256": "4e0526d8dae34f75d927a5e05d3fff797d03b55518188a55cf916fae72acb964",
+      "language": "es",
+      "domain": "transport",
+      "permission": {
+        "status": "permission_confirmed",
+        "basis": "Authored synthetic fixture distributed with this component",
+        "allowed_uses": [
+          "train",
+          "validation",
+          "calibration",
+          "test"
+        ]
+      }
+    },
+    {
+      "record_id": "demo-3",
+      "group_id": "family-3",
+      "source_uri": "urn:reference:invented:en",
+      "source_revision": "v1",
+      "license": "MIT",
+      "text": "Glass jars on the lower shelf hold dried beans. Each lid has a small paper label with the harvest year and the cultivar name.",
+      "text_sha256": "af111c0aee11f076b40d59f629e3188b33cf02053ff3d02aa85e13f5b088d91e",
+      "language": "en",
+      "domain": "pantry",
+      "permission": {
+        "status": "permission_confirmed",
+        "basis": "Authored synthetic fixture distributed with this component",
+        "allowed_uses": [
+          "train",
+          "validation",
+          "calibration",
+          "test"
+        ]
+      }
+    },
+    {
+      "record_id": "demo-4",
+      "group_id": "family-4",
+      "source_uri": "urn:reference:invented:es",
+      "source_revision": "v1",
+      "license": "MIT",
+      "text": "Durante el eclipse, la sombra de la Luna atraviesa la superficie terrestre. La duración varía según la trayectoria y el lugar de observación.",
+      "text_sha256": "cdf611bb1d62e3dd8ad68231555a8bfada248875c3738c4d2f85545065bd5083",
+      "language": "es",
+      "domain": "astronomy",
+      "permission": {
+        "status": "permission_confirmed",
+        "basis": "Authored synthetic fixture distributed with this component",
+        "allowed_uses": [
+          "train",
+          "validation",
+          "calibration",
+          "test"
+        ]
+      }
+    },
+    {
+      "record_id": "demo-5",
+      "group_id": "family-5",
+      "source_uri": "urn:reference:invented:en",
+      "source_revision": "v1",
+      "license": "MIT",
+      "text": "A librarian files books by subject, then by author. A title lookup also returns the exact shelf marker in the catalogue.",
+      "text_sha256": "3dbfb5e94f77241d50a8139917c21791f5f8ba0f30360b6e64f9e62b2cf4a1d6",
+      "language": "en",
+      "domain": "library",
+      "permission": {
+        "status": "permission_confirmed",
+        "basis": "Authored synthetic fixture distributed with this component",
+        "allowed_uses": [
+          "train",
+          "validation",
+          "calibration",
+          "test"
+        ]
+      }
+    }
+  ]
+}
