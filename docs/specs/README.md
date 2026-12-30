@@ -42,7 +42,7 @@ and comparison requirements now have their own owner. Historical provider/data
 statements there are not newly verified facts.
 
 [Dataset backlog](backlog.md) ·
-[Preserved pre-split source](../sources/pre-tokenizer-split/README.md)
+[Preserved pre-split source](../provenance/pre-tokenizer-split/README.md)
 
 ## Acceptance
 
